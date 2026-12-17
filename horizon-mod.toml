@@ -28,7 +28,7 @@ Licence: Apache-2.0 (LICENSE carries the upstream text). Source: https://github.
 authors = ["TerminalMC", "sparticle"]
 api = "0.2"
 side = "client"
-capabilities = []
+capabilities = ["registries"]
 
 [native]
 game = "26.3"

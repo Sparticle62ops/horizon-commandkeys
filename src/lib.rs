@@ -75,6 +75,8 @@ pub mod runtime;
 pub mod tests;
 #[cfg(test)]
 pub mod tests_util;
+#[cfg(test)]
+pub mod commandkeys_tests;
 
 /// The mod's id.
 pub const MOD_ID: &str = "commandkeys";

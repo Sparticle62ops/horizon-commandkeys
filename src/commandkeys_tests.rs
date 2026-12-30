@@ -3,7 +3,7 @@
 //! (the live config cell, key state and the bridge), mirroring the JVM's
 //! single-instance statics.
 
-use commandkeys::*;
+use crate::*;
 use std::sync::{Mutex, OnceLock};
 
 fn state_lock() -> std::sync::MutexGuard<'static, ()> {

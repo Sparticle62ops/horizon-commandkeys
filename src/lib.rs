@@ -153,7 +153,12 @@ impl mod_api::Hooks for Mod {
 
         // Snapshot the host state the placeholders read.
         {
+            // clipboard_text exists only in native mod builds (SDK contract:
+            // a wasm build has no such method); wasm snapshots carry none.
+            #[cfg(not(target_arch = "wasm32"))]
             let clipboard = host.clipboard_text().unwrap_or_default();
+            #[cfg(target_arch = "wasm32")]
+            let clipboard = String::new();
             let mut snapshot = runtime::HOST.0.borrow_mut();
             snapshot.clipboard = clipboard;
         }

@@ -1,0 +1,31 @@
+name: toolchain-audit
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: dtolnay/rust-toolchain@1.99.1
+
+      - name: Install cargo-horizon-mod
+        run: |
+          git clone --depth 1 https://github.com/horizon-rust/horizon /tmp/horizon
+          cargo install --path /tmp/horizon/crates/cargo-horizon-mod --locked
+
+      - name: Download hmods
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for r in horizon-savemykeybinds horizon-smooth-swapping horizon-wavey-capes horizon-commandkeys horizon-auto-lectern; do
+            gh release download --repo Sparticle62ops/$r --pattern "*.hmod" -D /tmp/hmods --clobber
+          done
+          ls -la /tmp/hmods
+
+      - name: Check each hmod
+        run: |
+          for f in /tmp/hmods/*.hmod; do
+            echo "=== $f"
+            cargo horizon-mod check "$f" 2>&1 || true
+          done
